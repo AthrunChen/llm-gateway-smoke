@@ -1,0 +1,33 @@
+{
+  "name": "llm-gateway-smoke",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI conformance, SSE TTFT, tool-calling, and failover smoke verifier for OpenAI, Responses, Anthropic Messages, and Images API gateways (with Markdown, JSON & JUnit XML CI reports).",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "llm-gateway-smoke": "./bin/llm-gateway-smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "demo": "node bin/llm-gateway-smoke.mjs demo"
+  },
+  "keywords": [
+    "llm-gateway",
+    "openai-compatible",
+    "anthropic",
+    "responses-api",
+    "smoke-test",
+    "ttft",
+    "ci-testing",
+    "developer-tools",
+    "ainestra"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AthrunChen/llm-gateway-smoke.git"
+  },
+  "homepage": "https://github.com/AthrunChen/llm-gateway-smoke#readme"
+}
