@@ -110,7 +110,7 @@ async function main() {
       fallbackApiKey: args['fallback-api-key'] || process.env.FALLBACK_API_KEY || '',
       model: args.model || 'deepseek-v4-pro',
       anthropicModel: args['anthropic-model'] || 'claude-fable-5',
-      imageModel: args['image-model'] || 'gpt-image-1',
+      imageModel: args['image-model'] || 'gpt-image-2.6-sunburst',
       lanes,
       maxTtftMs: args['max-ttft-ms'] ? Number(args['max-ttft-ms']) : null,
       maxLatencyMs: args['max-latency-ms'] ? Number(args['max-latency-ms']) : null
