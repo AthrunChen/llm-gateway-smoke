@@ -37,8 +37,9 @@ OPTIONS
   --base-url <url>          Gateway root URL (default: ${DEFAULT_BASE_URL})
   --fallback-url <url>      Optional secondary gateway tested automatically if primary fails
   --api-key <key>           API key (default: AINESTRA_API_KEY or OPENAI_API_KEY)
-  --model <id>              OpenAI / Responses chat model (default: deepseek-v4-pro)
-  --anthropic-model <id>    Anthropic /v1/messages model (default: claude-fable-5)
+  --model <id>              OpenAI / Responses chat model (default: deepseek-v4.1-flash)
+  --anthropic-model <id>    Anthropic /v1/messages model (default: claude-sonnet-5-6)
+  --image-model <id>        OpenAI /v1/images/generations model (default: gpt-image-2.6-sunburst)
   --lanes <csv>             Comma-separated lanes: auth,chat,chat-stream,tools,responses,anthropic,images
   --max-ttft-ms <ms>        Fail streaming probes exceeding this TTFT budget
   --max-latency-ms <ms>     Fail any probe exceeding this total latency budget
@@ -108,8 +109,8 @@ async function main() {
       fallbackUrl: args['fallback-url'] || null,
       apiKey: args['api-key'] || process.env.AINESTRA_API_KEY || process.env.OPENAI_API_KEY || '',
       fallbackApiKey: args['fallback-api-key'] || process.env.FALLBACK_API_KEY || '',
-      model: args.model || 'deepseek-v4-pro',
-      anthropicModel: args['anthropic-model'] || 'claude-fable-5',
+      model: args.model || 'deepseek-v4.1-flash',
+      anthropicModel: args['anthropic-model'] || 'claude-sonnet-5-6',
       imageModel: args['image-model'] || 'gpt-image-2.6-sunburst',
       lanes,
       maxTtftMs: args['max-ttft-ms'] ? Number(args['max-ttft-ms']) : null,

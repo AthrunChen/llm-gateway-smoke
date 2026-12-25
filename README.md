@@ -2,7 +2,7 @@
 
 Zero-dependency multi-protocol conformance, SSE TTFT, function tool-calling, and failover smoke verifier for AI gateways — covering **OpenAI Chat Completions** (`/v1/chat/completions`), **OpenAI Responses** (`/v1/responses`), **Anthropic Messages** (`/v1/messages`), **Models auth guard** (`/v1/models`), and **Images** (`/v1/images/generations`) with Markdown, JSON, and JUnit XML CI reports.
 
-> Runs on Node.js 20+ with **zero `npm install`**. Defaults to [Ainestra Cloud](https://ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=llm-gateway-smoke) (`https://api.ainestracloud.com` — unified OpenAI, Anthropic, Gemini & multimodal gateway behind one API key; see [API docs](https://docs.ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=llm-gateway-smoke)), or point `--base-url` at any OpenAI/Anthropic-compatible gateway (LiteLLM, Bifrost, OpenRouter, vLLM, or your own proxy).
+> Runs on Node.js 20+ with **zero `npm install`**. Defaults to [Ainestra Cloud](https://ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=llm-gateway-smoke) (`https://api.ainestracloud.com` — unified OpenAI, Anthropic, Gemini & multimodal gateway with frontier defaults `deepseek-v4.1-flash`, `claude-sonnet-5-6`, and `gpt-image-2.6-sunburst`; see [API docs](https://docs.ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=llm-gateway-smoke)), or point `--base-url` at any OpenAI/Anthropic-compatible gateway (LiteLLM, Bifrost, OpenRouter, vLLM, or your own proxy).
 
 ## What It Verifies
 

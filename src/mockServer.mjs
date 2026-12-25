@@ -41,9 +41,11 @@ export async function startMockGateway(options = {}) {
           JSON.stringify({
             object: 'list',
             data: [
-              { id: 'deepseek-v4-pro', object: 'model' },
-              { id: 'claude-fable-5', object: 'model' },
-              { id: 'gpt-5.6-sol', object: 'model' }
+              { id: 'deepseek-v4.1-flash', object: 'model' },
+              { id: 'claude-sonnet-5-6', object: 'model' },
+              { id: 'claude-opus-5-6', object: 'model' },
+              { id: 'gpt-6.3-astra', object: 'model' },
+              { id: 'gemini-4-carbon', object: 'model' }
             ]
           })
         );
@@ -109,7 +111,7 @@ export async function startMockGateway(options = {}) {
 
       if (req.url === '/v1/messages' && req.method === 'POST') {
         res.writeHead(200, { 'content-type': 'text/event-stream' });
-        res.write('event: message_start\ndata: {"type":"message_start","message":{"id":"msg_1","model":"claude-fable-5","usage":{"input_tokens":10}}}\n\n');
+        res.write(`event: message_start\ndata: {"type":"message_start","message":{"id":"msg_1","model":"${body.model || 'claude-sonnet-5-6'}","usage":{"input_tokens":10}}}\n\n`);
         res.write('event: content_block_delta\ndata: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"PONG"}}\n\n');
         res.end('event: message_stop\ndata: {"type":"message_stop"}\n\n');
         return;

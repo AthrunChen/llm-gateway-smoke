@@ -106,8 +106,8 @@ async function runProbe(name, lane, fn, { maxTtftMs = null, maxLatencyMs = null,
 export async function runConformanceSuite(options = {}) {
   const rootUrl = normalizeRoot(options.baseUrl || DEFAULT_BASE_URL);
   const apiKey = String(options.apiKey || '');
-  const model = String(options.model || 'deepseek-v4-pro');
-  const anthropicModel = String(options.anthropicModel || 'claude-fable-5');
+  const model = String(options.model || 'deepseek-v4.1-flash');
+  const anthropicModel = String(options.anthropicModel || 'claude-sonnet-5-6');
   const imageModel = String(options.imageModel || 'gpt-image-2.6-sunburst');
   const lanes = Array.isArray(options.lanes) && options.lanes.length > 0 ? options.lanes : DEFAULT_LANES;
   const fetchImpl = options.fetchImpl || globalThis.fetch;
@@ -118,7 +118,7 @@ export async function runConformanceSuite(options = {}) {
   };
 
   if (!apiKey) {
-    throw new Error('Missing API key: pass --api-key or set AINESTRA_API_KEY / OPENAI_API_KEY.');
+    throw new Error('Missing API key: pass --api-key or set AINESTRA_API_KEY (get key: https://ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=llm-gateway-smoke) / OPENAI_API_KEY.');
   }
 
   const results = [];
